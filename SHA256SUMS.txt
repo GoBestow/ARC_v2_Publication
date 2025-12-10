@@ -1,0 +1,91 @@
+===============================================================================
+ARC v2.0 Publication Pack - Immutable Hash Manifest (CC0)
+===============================================================================
+
+Date: December 2025
+Purpose: Cryptographic integrity verification for defensive publication
+License: CC0 1.0 Universal (Public Domain)
+
+This manifest contains SHA-256 hashes for every file in the ARC v2.0 Complete
+Publication Pack. These hashes provide tamper detection and enable independent
+verification of file integrity.
+
+Usage:
+  sha256sum -c SHA256SUMS.txt
+
+Expected result: All files should report "OK"
+
+===============================================================================
+File Hashes
+===============================================================================
+
+2142497c7fddafa67881e6b0dcb23ac1577af0bd56434865352363e8dbb879cb  ARC_Defensive_Publication_v2_0.md
+37f6d689be943a7265de51550781d065f9337032d44250fb862b3a15b9bf794a  ARC_Fix_Log_v1_to_v2.md
+0480465320e3384e118a206eedb6d758115c203257301f117a6a8473c6bb8e9b  ARC_Lens_Metadata.md
+56214da5f96679523e7bd22d5158d796c00700385189b836b250a0f87a0fc567  ARC_Publication_Attest.cc0
+866f164a5ec391fd4dbf7353f2cc0a4d775493193204329267f7cbdc89568061  ARC_Zenodo_Metadata.json
+c5dfe11331c58a61026864483313013d4b062002d3a48f319f2c331272941214  Audits_and_Attestations/ARC_v2_Adversarial_Audit_Claude.txt
+6ca4b80752e1e09dbffda671c315127b770789bfaf200cb06223f3afda875844  Audits_and_Attestations/ARC_v2_ISO_IETF_Compliance_Report.txt
+94966d9ef4450d9e16e86bcac8121984ae3d9890865563d57fa446316b9939cd  Audits_and_Attestations/ARC_v2_MultiAI_Consensus_Certificate.md
+a924b4d3621b3cc13b20b5e2f990e4ac33f1fc3f285940204143c5665f558455  Audits_and_Attestations/ARC_v2_Threat_Model_and_Attack_Surface.txt
+3d2534ad09bb0d4ae8220c990f40955d6a07aa5da2615ed6011b39e6e643a792  Regulatory_and_Standards/ARC_v2_Executive_Summary_for_Procurement.md
+b14a0b810a4fb6525a32e5d285ea3313f868a9b773abd9aeebb889c34759640a  Regulatory_and_Standards/ARC_v2_Standards_Submission_Template.md
+a65a1ee74cdc105ccda7950605b20a1e892e5a6054ffc75c0a0e716c757ca9cb  arc_v2_reference.py
+0ffa5851f3b2f0c71c5c24800241f4232a034792a3e883c02f2a54ac9f04dbec  arc_v2_schema.json
+
+===============================================================================
+Publication Pack Structure
+===============================================================================
+
+Core Files (Root Directory):
+  - ARC_Defensive_Publication_v2_0.md (Main specification)
+  - ARC_Fix_Log_v1_to_v2.md (v1.0 → v2.0 fixes)
+  - arc_v2_schema.json (Normative JSON Schema)
+  - arc_v2_reference.py (Reference implementation)
+  - ARC_Lens_Metadata.md (Lens.org prior art metadata)
+  - ARC_Zenodo_Metadata.json (Zenodo DOI metadata)
+  - ARC_Publication_Attest.cc0 (CC0 attestation)
+  - SHA256SUMS.txt (This file)
+
+Audits_and_Attestations/:
+  - ARC_v2_Adversarial_Audit_Claude.txt (Complete adversarial audit)
+  - ARC_v2_ISO_IETF_Compliance_Report.txt (Standards compliance)
+  - ARC_v2_MultiAI_Consensus_Certificate.md (Multi-AI verification)
+  - ARC_v2_Threat_Model_and_Attack_Surface.txt (Security analysis)
+
+Regulatory_and_Standards/:
+  - ARC_v2_Standards_Submission_Template.md (IETF/ISO/NIST guidance)
+  - ARC_v2_Executive_Summary_for_Procurement.md (Federal agencies)
+
+===============================================================================
+Verification Instructions
+===============================================================================
+
+1. Extract ZIP: unzip 2025-12-ARC_v2_Complete_Publication_Pack.zip
+2. Navigate: cd ARC_v2_Publication_Pack
+3. Verify hashes: sha256sum -c SHA256SUMS.txt
+4. Expected output: All files report "OK"
+
+If any file reports "FAILED", the file has been modified since publication.
+
+===============================================================================
+ZIP Archive Hash (Computed After Packaging)
+===============================================================================
+
+911495e6ef94179264a6e6542253ad8cb09c8f44a7f60721b2be9e8f891c129e  2025-12-ARC_v2_Complete_Publication_Pack.zip
+
+===============================================================================
+Attestation
+===============================================================================
+
+These hashes were computed on December 10, 2025, as part of the ARC v2.0
+defensive publication process. The publication is placed in the public domain
+under CC0 1.0 Universal license.
+
+Author: Richard Lee Davis, GoBestow Foundation
+Purpose: Establish global prior art for verifiable offline log pruning
+Mission: "Proof by Touch · Dignity by Privacy · None else besides Him"
+
+===============================================================================
+End of Hash Manifest
+===============================================================================

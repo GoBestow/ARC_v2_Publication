@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gobestow.org/schemas/arc/v2.0/arc.schema.json",
+  "title": "Anchored Retention Checkpoint (ARC) v2.0",
+  "description": "Cryptographic boundary object for verifiable hash chain pruning with domain-separated Merkle commitments and replay protection",
+  "type": "object",
+  "required": [
+    "arc_version",
+    "arc_id",
+    "arc_type",
+    "arc_sequence",
+    "created_at",
+    "device_id",
+    "chain_id",
+    "seq_start",
+    "seq_end",
+    "entry_count",
+    "prev_hash",
+    "boundary_hash",
+    "merkle_root",
+    "first_entry_hash",
+    "first_entry_timestamp",
+    "last_entry_timestamp",
+    "hash_algorithm",
+    "signature_algorithm",
+    "merkle_domain_separation",
+    "policy",
+    "key_id",
+    "signature"
+  ],
+  "properties": {
+    "arc_version": {
+      "type": "string",
+      "const": "2.0",
+      "description": "ARC protocol version - must be '2.0' for this schema"
+    },
+    "arc_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Globally unique identifier for this ARC instance (UUID v4)"
+    },
+    "arc_type": {
+      "type": "string",
+      "enum": ["PRUNE", "ROTATE", "ARCHIVE"],
+      "description": "Type of retention checkpoint operation: PRUNE (delete entries), ROTATE (new segment), ARCHIVE (cold storage pointer)"
+    },
+    "arc_sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonically increasing sequence number for replay protection - must be greater than any previously applied ARC sequence"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp of ARC creation in UTC (must end with 'Z')"
+    },
+    "device_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[a-zA-Z0-9._-]+$",
+      "description": "Unique identifier of the device creating this ARC"
+    },
+    "chain_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^[a-zA-Z0-9._-]+$",
+      "description": "Unique identifier of the hash chain being pruned"
+    },
+    "seq_start": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "First sequence number in pruned range (inclusive, 1-indexed)"
+    },
+    "seq_end": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Last sequence number in pruned range (inclusive)"
+    },
+    "entry_count": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Total count of entries being pruned (must equal seq_end - seq_start + 1)"
+    },
+    "prev_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 hash of entry immediately preceding pruned range (64 lowercase hex chars). Use 64 zeros for GENESIS when pruning from chain start."
+    },
+    "boundary_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 hash of the last entry in the pruned range (the boundary)"
+    },
+    "merkle_root": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Domain-separated Merkle root computed from all pruned entry hashes using 0x00 leaf prefix and 0x01 node prefix"
+    },
+    "first_entry_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 hash of the first entry in the pruned range"
+    },
+    "first_entry_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of the first entry in the pruned range (ISO-8601 UTC)"
+    },
+    "last_entry_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of the last entry in the pruned range (ISO-8601 UTC)"
+    },
+    "hash_algorithm": {
+      "type": "string",
+      "enum": [
+        "SHA-256",
+        "SHA-384",
+        "SHA-512",
+        "SHA3-256",
+        "SHA3-384",
+        "SHA3-512",
+        "BLAKE2b-256",
+        "BLAKE2b-512"
+      ],
+      "description": "Cryptographic hash algorithm used for all hash computations"
+    },
+    "signature_algorithm": {
+      "type": "string",
+      "enum": [
+        "Ed25519",
+        "Ed448",
+        "ECDSA-P256",
+        "ECDSA-P384",
+        "ECDSA-P521",
+        "RSA-PSS-2048",
+        "RSA-PSS-4096"
+      ],
+      "description": "Digital signature algorithm used for ARC signing"
+    },
+    "merkle_domain_separation": {
+      "type": "boolean",
+      "const": true,
+      "description": "Must be true for v2.0 - indicates RFC 6962-style domain separation (0x00 leaf, 0x01 node)"
+    },
+    "policy": {
+      "type": "object",
+      "required": ["policy_id", "policy_version", "justification_code"],
+      "properties": {
+        "policy_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "description": "Unique identifier of the retention policy authorizing this pruning operation"
+        },
+        "policy_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$",
+          "description": "Semantic version of the retention policy"
+        },
+        "justification_code": {
+          "type": "string",
+          "enum": [
+            "RETENTION_EXPIRED",
+            "STORAGE_THRESHOLD",
+            "ESCROW_CONFIRMED",
+            "REGULATORY_MANDATE",
+            "MANUAL_AUTHORIZED",
+            "EMERGENCY_RECOVERY",
+            "DEVICE_DECOMMISSION"
+          ],
+          "description": "Standardized code indicating reason for pruning"
+        },
+        "justification_text": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "Optional human-readable explanation of pruning justification"
+        },
+        "retention_days": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minimum retention period in days that was satisfied before pruning"
+        },
+        "storage_threshold_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Storage utilization threshold that triggered pruning (if applicable)"
+        },
+        "authorization_id": {
+          "type": "string",
+          "description": "Reference to external authorization record (for MANUAL_AUTHORIZED)"
+        },
+        "regulatory_reference": {
+          "type": "string",
+          "description": "Citation to regulatory requirement (for REGULATORY_MANDATE)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "anchor": {
+      "type": "object",
+      "description": "Optional external timestamp anchor providing third-party attestation",
+      "required": ["escrow_id", "anchor_id", "anchor_hash", "anchor_timestamp"],
+      "properties": {
+        "escrow_id": {
+          "type": "string",
+          "description": "Identifier of the escrow/timestamp service"
+        },
+        "anchor_id": {
+          "type": "string",
+          "description": "Transaction or receipt identifier at the escrow service"
+        },
+        "anchor_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 hash value that was committed to the escrow service"
+        },
+        "anchor_timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp returned by the escrow service (ISO-8601 UTC)"
+        },
+        "anchor_signature": {
+          "type": "string",
+          "description": "Base64-encoded signature from the escrow service"
+        },
+        "ledger_sequence": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Sequence number in escrow ledger (if applicable)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "key_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Identifier of the device signing key used to sign this ARC"
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]+=*$",
+      "description": "Base64-encoded digital signature over RFC 8785 canonicalized ARC content (excluding this field)"
+    }
+  },
+  "additionalProperties": false
+}
